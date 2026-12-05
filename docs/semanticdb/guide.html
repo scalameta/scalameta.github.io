@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.1">
 <title data-rh="true">SemanticDB Guide | Scalameta</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://scalameta.org/img/scalameta.png"><meta data-rh="true" name="twitter:image" content="https://scalameta.org/img/scalameta.png"><meta data-rh="true" property="og:url" content="https://scalameta.org/docs/semanticdb/guide"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="SemanticDB Guide | Scalameta"><meta data-rh="true" name="description" content="SemanticDB is a data model for semantic information such as symbols and types"><meta data-rh="true" property="og:description" content="SemanticDB is a data model for semantic information such as symbols and types"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://scalameta.org/docs/semanticdb/guide"><link data-rh="true" rel="alternate" href="https://scalameta.org/docs/semanticdb/guide" hreflang="en"><link data-rh="true" rel="alternate" href="https://scalameta.org/docs/semanticdb/guide" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guide","item":"https://scalameta.org/docs/semanticdb/guide"}]}</script><link rel="stylesheet" href="/assets/css/styles.d0321069.css">
-<script src="/assets/js/runtime~main.e88aa00c.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.3f4611e2.js" defer="defer"></script>
 <script src="/assets/js/main.75abb865.js" defer="defer"></script>
 </head>
 <body>
@@ -105,155 +105,77 @@ Scalac in the form of</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">-P:semanticdb:&lt;option&gt;:&lt;value&gt;</span><br></div></code></pre></div></div>
 <p>(in the table below, the &quot;Option&quot; column refers only to the <code>&lt;option&gt;</code> part,
 and the &quot;Value&quot; column describes the <code>&lt;value&gt;</code> component):</p>
-<table>
-  <tbody><tr>
-    <td>Option</td>
-    <td>Value</td>
-    <td>Explanation</td>
-    <td>Default</td>
-  </tr>
-  <tr>
-    <td><code>failures</code></td>
-    <td>
+<table><tbody><tr><td>Option</td><td>Value</td><td>Explanation</td><td>Default</td></tr><tr><td><code>failures</code></td><td>
       <code>error</code>,<br>
       <code>warning</code>,<br>
       <code>info</code>,<br>
-      <code>ignore</code></td>
-    <td>
+      <code>ignore</code></td><td>
       The level at which the Scala compiler should report crashes that may
       happen during SemanticDB generation.
-    </td>
-    <td><code>warning</code></td>
-  </tr>
-  <tr>
-    <td><code>profiling</code></td>
-    <td>
+    </td><td><code>warning</code></td></tr><tr><td><code>profiling</code></td><td>
       <code>on</code>,<br>
       <code>off</code><br>
-    </td>
-    <td>
+    </td><td>
       Controls basic profiling functionality that computes the overhead of
       SemanticDB generation relative to regular compilation time
       (<code>on</code> for dumping profiling information to console,
       <code>off</code> for disabling profiling).
-    </td>
-    <td><code>off</code></td>
-  </tr>
-  <tr>
-    <td><code>include</code></td>
-    <td>Java regex</td>
-    <td>Which source files to include in SemanticDB generation?</td>
-    <td><code>.*</code></td>
-  </tr>
-  <tr>
-    <td><code>exclude</code></td>
-    <td>Java regex</td>
-    <td>Which source files to exclude from SemanticDB generation?</td>
-    <td><code>^$</code></td>
-  </tr>
-  <tr>
-    <td><code>sourceroot</code></td>
-    <td>Absolute or relative path</td>
-    <td>
+    </td><td><code>off</code></td></tr><tr><td><code>include</code></td><td>Java regex</td><td>Which source files to include in SemanticDB generation?</td><td><code>.*</code></td></tr><tr><td><code>exclude</code></td><td>Java regex</td><td>Which source files to exclude from SemanticDB generation?</td><td><code>^$</code></td></tr><tr><td><code>sourceroot</code></td><td>Absolute or relative path</td><td>
       Used to relativize source file paths into
       <code>TextDocument.uri</code>.
       <br>
       If the value starts with <code>targetroot:</code>, the remaining part is 
       interpreted as relative to <code>targetroot</code> (see below; must be
       specified first) instead of current working directory.
-    </td>
-    <td>Current working directory</td>
-  </tr>
-  <tr>
-    <td><code>targetroot</code></td>
-    <td>Absolute or relative path</td>
-    <td>
+    </td><td>Current working directory</td></tr><tr><td><code>targetroot</code></td><td>Absolute or relative path</td><td>
       The output directory to produce <code>META-INF/semanticdb/**/*.semanticdb</code>
       files.
-    </td>
-    <td>
+    </td><td>
       The compiler output directory, matches the sbt setting key <code>classDirectory</code>
       and scalac command-line option <code>-d</code>.
-    </td>
-  </tr>
-  <tr>
-    <td><code>buildtarget</code></td>
-    <td>URI or stable identifier</td>
-    <td>
+    </td></tr><tr><td><code>buildtarget</code></td><td>URI or stable identifier</td><td>
       Records the build target that produced the document in
       <code>TextDocument.build_target</code>. When set, should be a stable,
       URI-like identifier, such as a Build Server Protocol
       <code>BuildTargetIdentifier.uri</code>.
-    </td>
-    <td>empty (unset)</td>
-  </tr>
-  <tr>
-    <td><code>text</code></td>
-    <td>
+    </td><td>empty (unset)</td></tr><tr><td><code>text</code></td><td>
         <code>on</code>,<br>
         <code>off</code>
-    </td>
-    <td>
+    </td><td>
       Specifies whether to save source code in
       <code>TextDocument.text</code> (<code>on</code> for yes,
       <code>off</code> for no).
-    </td>
-    <td><code>off</code></td>
-  </tr>
-  <tr>
-    <td><code>md5</code></td>
-    <td>
+    </td><td><code>off</code></td></tr><tr><td><code>md5</code></td><td>
         <code>on</code>,<br>
         <code>off</code>
-    </td>
-    <td>
+    </td><td>
       Specifies whether to save a hexadecimal formatted MD5 fingerprint of the source
       file contents in <code>TextDocument.md5</code> (<code>on</code> for yes,
       <code>off</code> for no).
-    </td>
-    <td><code>on</code></td>
-  </tr>
-  <tr>
-    <td><code>symbols</code></td>
-    <td>
+    </td><td><code>on</code></td></tr><tr><td><code>symbols</code></td><td>
         <code>all</code>,<br>
         <code>local-only</code>,<br>
         <code>none</code>
-    </td>
-    <td>
+    </td><td>
       Specifies which symbol informations to save in
       <code>TextDocument.symbols</code> (<code>all</code> for both local and global symbols,
       <code>local-only</code> for only local symbols and
       <code>none</code> for no symbols).
-    </td>
-    <td><code>all</code></td>
-  </tr>
-  <tr>
-    <td><code>diagnostics</code></td>
-    <td>
+    </td><td><code>all</code></td></tr><tr><td><code>diagnostics</code></td><td>
         <code>on</code>,<br>
         <code>off</code>
-    </td>
-    <td>
+    </td><td>
       Specifies whether to save compiler messages in
       <code>TextDocument.diagnostics</code> (<code>on</code> for yes,
       <code>off</code> for no).
-    </td>
-    <td><code>on</code></td>
-  </tr>
-  <tr>
-    <td><code>synthetics</code></td>
-    <td>
+    </td><td><code>on</code></td></tr><tr><td><code>synthetics</code></td><td>
         <code>on</code>,<br>
         <code>off</code>
-    </td>
-    <td>
+    </td><td>
       Specifies whether to save some of the compiler-synthesized code in
       the currently unspecified <code>TextDocument.synthetics</code>
       section (<code>on</code> for yes, <code>off</code> for no).
-    </td>
-    <td><code>off</code></td>
-  </tr></tbody></table>
+    </td><td><code>off</code></td></tr></tbody></table>
 <p><code>semanticdb-scalac</code> can be hooked into Scala builds in a number of ways. Read
 below for more information on command-line tools as well as integration into
 Scala build tools.</p>
@@ -297,17 +219,7 @@ the future.</li>
 all .semanticdb files that it finds in these paths. Advanced options control
 prettyprinting format.</p>
 <div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain"># downloads CLI tool based on org.scalameta.semanticdb-metap, version 4.17.4</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">cs install metap # if necessary</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">metap [options] &lt;classpath&gt;</span><br></div></code></pre></div></div>
-<table>
-  <tbody><tr>
-    <td width="125px">Option</td>
-    <td>Value</td>
-    <td>Explanation</td>
-    <td width="125px">Default</td>
-  </tr>
-  <tr>
-    <td><code>&lt;classpath&gt;</code></td>
-    <td>Pseudo classpath</td>
-    <td>
+<table><tbody><tr><td width="125px">Option</td><td>Value</td><td>Explanation</td><td width="125px">Default</td></tr><tr><td><code>&lt;classpath&gt;</code></td><td>Pseudo classpath</td><td>
       Supported classpath entries:
       <ul>
         <li class="">
@@ -322,23 +234,15 @@ prettyprinting format.</p>
           uncompressed and prettyprinted)
         </li>
       </ul>
-    </td>
-    <td></td>
-  </tr>
-  <tr>
-    <td><code>-compact</code>,<br><code>-detailed</code>,<br><code>-proto</code></td>
-    <td></td>
-    <td>
+    </td><td></td></tr><tr><td><code>-compact</code>,<br><code>-detailed</code>,<br><code>-proto</code></td><td></td><td>
       Specifies prettyprinting format, which can be either <code>-compact</code>
       (prints the most important parts of the payload in a condensed fashion),
       <code>-detailed</code> (more detailed than -compact, but still pretty
       condensed), or <code>-proto</code> (prints the same output as
       <code>protoc</code> would print, <a href="#protoc" class="">see below</a>).
-    </td>
-    <td>
+    </td><td>
       <code>-compact</code>
-    </td>
-  </tr></tbody></table>
+    </td></tr></tbody></table>
 <p>For an example of using Metap, check out <a href="#example" class="">Example</a>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="protoc">Protoc<a href="#protoc" class="hash-link" aria-label="Direct link to Protoc" title="Direct link to Protoc" translate="no">​</a></h3>
 <p>The Protocol Compiler tool (<code>protoc</code>) can inspect protobuf payloads in
