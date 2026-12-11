@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.1">
 <title data-rh="true">SemanticDB Specification | Scalameta</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://scalameta.org/img/scalameta.png"><meta data-rh="true" name="twitter:image" content="https://scalameta.org/img/scalameta.png"><meta data-rh="true" property="og:url" content="https://scalameta.org/docs/semanticdb/specification"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="SemanticDB Specification | Scalameta"><meta data-rh="true" name="description" content="SemanticDB is a data model for semantic information such as symbols and types"><meta data-rh="true" property="og:description" content="SemanticDB is a data model for semantic information such as symbols and types"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://scalameta.org/docs/semanticdb/specification"><link data-rh="true" rel="alternate" href="https://scalameta.org/docs/semanticdb/specification" hreflang="en"><link data-rh="true" rel="alternate" href="https://scalameta.org/docs/semanticdb/specification" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Specification","item":"https://scalameta.org/docs/semanticdb/specification"}]}</script><link rel="stylesheet" href="/assets/css/styles.d0321069.css">
-<script src="/assets/js/runtime~main.07b7d36a.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.d3f3da85.js" defer="defer"></script>
 <script src="/assets/js/main.75abb865.js" defer="defer"></script>
 </head>
 <body>
@@ -1000,8 +1000,10 @@ by the definition <a href="https://www.scala-lang.org/files/archive/spec/2.12/02
 order of their appearance in source code.</p>
 </li>
 <li class="">
-<p>If present, parameters of methods are represented as described above in order
-of their appearance in source code.</p>
+<p>If present, parameters of methods are represented as described above in the
+order of the method&#x27;s definition after desugaring: the order of their
+appearance in source code, except where the language rearranges them, as for
+a right-associative extension method <a href="https://docs.scala-lang.org/scala3/reference/contextual/right-associative-extension-methods.html" target="_blank" rel="noopener noreferrer" class="">[107]</a>.</p>
 </li>
 <li class="">
 <p>For procedures <a href="https://www.scala-lang.org/files/archive/spec/2.12/04-basic-declarations-and-definitions.html#procedures" target="_blank" rel="noopener noreferrer" class="">[49]</a>, the return type is assumed to be <code>Unit</code>.
